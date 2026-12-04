@@ -55,9 +55,10 @@
       if (!data.get('_subject')) data.append('_subject', 'New VelaOra signup: ' + form.getAttribute('data-vo-lead'));
       fetch(FORMSPREE, { method: 'POST', body: data, headers: { Accept: 'application/json' } }).then(function (r) {
         if (!r.ok) throw new Error('bad');
-        if (form.getAttribute('data-vo-lead') !== 'suggest') { store('velaora_gp_unlocked', '1'); store('vo_subscribed', '1'); }
+        if (['suggest', 'question'].indexOf(form.getAttribute('data-vo-lead')) < 0) { store('velaora_gp_unlocked', '1'); store('vo_subscribed', '1'); }
         track('generate_lead', { source: form.getAttribute('data-vo-lead') });
         var after = form.getAttribute('data-vo-after');
+        if (after === 'restora') { store('restora_access', '1'); location.href = '/restora.html'; return; }
         if (after === 'stay') {
           var ok = form.getAttribute('data-vo-ok');
           if (ok && msg) { msg.className = 'vo-msg ok'; msg.textContent = ok; form.style.display = 'none'; }
@@ -78,6 +79,52 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="iherb.com"], a[href*="rcode="]');
     if (a) track('affiliate_click', { link_url: a.href });
+  });
+
+  /* Scheduled articles: cards stay hidden until their release date (NZ time) */
+  var todayNZ = (function () {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland' }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  })();
+  document.querySelectorAll('.vo-card[data-release]').forEach(function (c) {
+    if (c.getAttribute('data-release') > todayNZ) { c.classList.add('vo-unreleased'); c.style.display = 'none'; }
+  });
+  document.querySelectorAll('.vo-grid[data-limit]').forEach(function (g) {
+    var n = parseInt(g.getAttribute('data-limit'), 10), shown = 0;
+    g.querySelectorAll('.vo-card').forEach(function (c) {
+      if (c.classList.contains('vo-unreleased')) return;
+      if (shown >= n) c.style.display = 'none'; else shown++;
+    });
+  });
+
+  /* Site search box (homepage): live suggestions from /search-index.json */
+  document.querySelectorAll('form.vo-sitesearch').forEach(function (form) {
+    var input = form.querySelector('input'), box = form.querySelector('.vo-sitesearch-results'), index = null, timer;
+    function load(cb) {
+      if (index) return cb();
+      fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (d) {
+        index = d.filter(function (i) { return !i.r || i.r <= todayNZ; }); cb();
+      }).catch(function () { index = []; cb(); });
+    }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function show() {
+      var t = input.value.trim().toLowerCase();
+      if (t.length < 2) { box.hidden = true; return; }
+      var words = t.split(/\s+/);
+      var hits = index.map(function (i) {
+        var hay = (i.t + ' ' + i.d + ' ' + i.k).toLowerCase(), score = 0;
+        words.forEach(function (w) { if (hay.indexOf(w) > -1) score += (i.t.toLowerCase().indexOf(w) > -1 ? 3 : 1); else score -= 5; });
+        return { i: i, s: score };
+      }).filter(function (h) { return h.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 6);
+      box.innerHTML = hits.length ? hits.map(function (h) {
+        return '<a href="' + esc(h.i.u) + '"><span>' + esc(h.i.k) + '</span><strong>' + esc(h.i.t) + '</strong></a>';
+      }).join('') + '<a class="vo-sitesearch-all" href="/articles?q=' + encodeURIComponent(input.value.trim()) + '">See all results for "' + esc(input.value.trim()) + '" →</a>'
+        : '<p>Nothing yet for that. <a href="/questions#ask">Ask Sarah</a> and it might be her next article.</p>';
+      box.hidden = false;
+    }
+    input.addEventListener('input', function () { load(show); clearTimeout(timer); timer = setTimeout(function () { if (input.value.trim().length > 2) track('search', { search_term: input.value.trim(), location: 'home' }); }, 1500); });
+    input.addEventListener('focus', function () { load(function () {}); });
+    document.addEventListener('click', function (e) { if (!form.contains(e.target)) box.hidden = true; });
   });
 
   /* One gentle popup: never mid-read. Shows on exit intent (desktop) or when you reach the end of a page (mobile).
