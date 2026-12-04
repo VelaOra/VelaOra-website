@@ -1,10 +1,80 @@
 [
  {
-  "slug": "oestrogen-gel-joints-frozen-shoulder",
-  "title": "I'm Rubbing My Oestrogen Gel on My Achilles. Here's What the Science Says",
+  "slug": "perimenopause-hair-thinning-itchy-skin",
+  "title": "Thinning Hair and Itchy Skin in Perimenopause: What Helps",
+  "tag": "Skin & Hair",
+  "img": "https://images.unsplash.com/photo-1546877625-cb8c71916608?auto=format&fit=crop&w=600&q=80",
+  "alt": "Smiling woman holding her hair",
+  "mins": 6,
+  "blurb": "Itchy ears were one of my strangest early symptoms. Why skin and hair change, the blood tests worth asking for, and what helps.",
+  "date": "2026-12-18",
+  "topics": [
+   "menopause",
+   "perimenopause"
+  ]
+ },
+ {
+  "slug": "perimenopause-symptoms-checklist-nz",
+  "title": "The Perimenopause Symptoms Checklist: 40 Signs, Including the Weird Ones",
+  "tag": "Printable Checklist",
+  "img": "https://images.unsplash.com/photo-1579017308347-e53e0d2fc5e9?auto=format&fit=crop&w=600&q=80",
+  "alt": "Woman writing a list in her notebook",
+  "mins": 6,
+  "blurb": "Tick what applies, print it, and take it to your GP. Includes the odd ones nobody mentions.",
+  "date": "2026-12-15",
+  "topics": [
+   "perimenopause"
+  ]
+ },
+ {
+  "slug": "waking-at-3am-perimenopause",
+  "title": "Waking at 3am in Perimenopause: Why It Happens and What to Do",
+  "tag": "Sleep",
+  "img": "https://images.unsplash.com/photo-1610354878912-08f1ab8ae913?auto=format&fit=crop&w=600&q=80",
+  "alt": "Woman awake at night in dim light",
+  "mins": 6,
+  "blurb": "The most common sleep problem in perimenopause, and a simple plan for the middle of the night.",
+  "date": "2026-12-11",
+  "topics": [
+   "sleep",
+   "perimenopause",
+   "wellbeing"
+  ]
+ },
+ {
+  "slug": "estrogen-gel-vs-patches-nz",
+  "title": "Estrogen Gel vs Patches in NZ: What's Funded and Which Suits You",
+  "tag": "HRT in NZ",
+  "img": "https://images.unsplash.com/photo-1788014085353-23ecfcc1b670?auto=format&fit=crop&w=600&q=80",
+  "alt": "Woman applying cream to her leg as part of her routine",
+  "mins": 7,
+  "blurb": "Estrogel, Estradiol TDP Mylan and Estradot are all funded. How they compare, and questions to ask your GP.",
+  "date": "2026-12-08",
+  "topics": [
+   "menopause",
+   "perimenopause"
+  ]
+ },
+ {
+  "slug": "perimenopause-joint-pain-nz",
+  "title": "Perimenopause Joint Pain: Why Everything Aches in Your 40s",
   "tag": "Hormones & Joints",
-  "img": "/images/card_oestrogen_joints_2611a.png",
-  "alt": "Oestrogen gel on sore joints? What the science says",
+  "img": "https://images.unsplash.com/photo-1552650272-b8a34e21bc4b?auto=format&fit=crop&w=600&q=80",
+  "alt": "Woman stretching on her bed in the morning",
+  "mins": 7,
+  "blurb": "Around 70% of midlife women get joint and muscle aches linked to falling estrogen. What helps, and when to see your GP.",
+  "date": "2026-12-05",
+  "topics": [
+   "perimenopause",
+   "menopause"
+  ]
+ },
+ {
+  "slug": "oestrogen-gel-joints-frozen-shoulder",
+  "title": "I'm Rubbing My Estrogen Gel on My Achilles. Here's What the Science Says",
+  "tag": "Hormones & Joints",
+  "img": "/images/card_estrogen_joints_2611a.png",
+  "alt": "Estrogen gel on sore joints? What the science says",
   "mins": 5,
   "blurb": "Two weeks of trialling it on a stubborn Achilles, plus what the research on HRT and joints actually shows.",
   "date": "2026-11-22",
@@ -33,7 +103,7 @@
   "img": "sugar-cravings-hero.webp",
   "alt": "Sugar cravings perimenopause blood sugar",
   "mins": 14,
-  "blurb": "It's not a willpower problem. It's a cortisol and oestrogen problem — and once you understand that, everything changes.",
+  "blurb": "It's not a willpower problem. It's a cortisol and estrogen problem — and once you understand that, everything changes.",
   "date": "2026-06-28",
   "topics": [
    "perimenopause",
@@ -91,7 +161,7 @@
   "img": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=600&q=80",
   "alt": "Magnesium perimenopause",
   "mins": 6,
-  "blurb": "Oestrogen helps your cells hold magnesium. As it drops, so does magnesium — right when you need it most.",
+  "blurb": "Estrogen helps your cells hold magnesium. As it drops, so does magnesium — right when you need it most.",
   "date": "2026-06-20",
   "topics": [
    "perimenopause",
