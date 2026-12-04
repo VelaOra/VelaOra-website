@@ -434,3 +434,17 @@ a.vo-upnext .vo-card-link{margin-top:auto}
 }
 @media print{html,body,body.vo-printing,body.vo-printing main,body.vo-printing .vo-art{background:#fff!important}.pm-print-foot{display:block!important;text-align:center;font-size:10px;color:var(--fr-mid);margin-top:10px}}
 .pm-print-foot{display:none}
+
+/* Strength starter moves */
+.vo-moves{display:grid;grid-template-columns:1fr;gap:16px;margin:24px 0 28px}
+@media(min-width:720px){.vo-moves{grid-template-columns:1fr 1fr}}
+.vo-move{background:#fff;border:1px solid #EFE6D8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.vo-move-fig{background:linear-gradient(180deg,#FFF6EE,#FDFAF4);padding:14px 14px 6px}
+.vo-move-fig svg{display:block;width:100%;height:auto}
+.vo-move-body{padding:14px 18px 18px}
+.vo-move-tag{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E07A5F}
+.vo-move-body h3{margin:4px 0 6px;font-size:22px}
+.vo-move-body p{font-size:15px;line-height:1.6;margin:0 0 10px}
+.vo-move-wt{background:#EEF6F3;border-radius:12px;padding:10px 12px;margin:0!important}
+.vo-move-wt span{font-size:13.5px;color:#5b6b66}
+@media print{.vo-move{break-inside:avoid}}
