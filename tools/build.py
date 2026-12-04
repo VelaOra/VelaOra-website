@@ -144,7 +144,7 @@ HEAD = '''<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 {extra_head}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WS37E8T1E5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-WS37E8T1E5');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());try{{var q=location.search;if(/[?&]owner=0/.test(q))localStorage.removeItem('vo_owner');if(/[?&]owner=1/.test(q))localStorage.setItem('vo_owner','1');if(localStorage.getItem('vo_owner')==='1')window['ga-disable-G-WS37E8T1E5']=true;}}catch(e){{}}gtag('config','G-WS37E8T1E5');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/vo-base.css">
