@@ -22,6 +22,20 @@ head: index.head
   </div>
 </section>
 
+<section class="vo-searchband" aria-label="Search VelaOra">
+  <div class="vo-wrap">
+    <form class="vo-sitesearch" action="/articles" method="get" role="search" autocomplete="off">
+      <label for="vo-site-q">What's on your mind?</label>
+      <div class="vo-sitesearch-row">
+        <input type="search" id="vo-site-q" name="q" placeholder="Search symptoms, HRT, sleep, supplements…" aria-label="Search VelaOra">
+        <button type="submit" class="vo-btn vo-btn-teal">Search</button>
+      </div>
+      <div class="vo-sitesearch-results" hidden></div>
+      <p class="vo-sitesearch-try">Popular: <a href="/articles?q=sleep">sleep</a> · <a href="/articles?q=hrt">HRT</a> · <a href="/articles?q=joint">joint pain</a> · <a href="/articles?q=magnesium">magnesium</a> · <a href="/questions">all questions</a></p>
+    </form>
+  </div>
+</section>
+
 <section class="vo-section" id="topics">
   <div class="vo-wrap">
     <div class="vo-head">

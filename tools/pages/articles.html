@@ -23,6 +23,7 @@ description: Every VelaOra article in one place: perimenopause, menopause, ferti
       <button class="vo-chip" aria-pressed="false" data-f="community">Community</button>
     </div>
     <input type="search" class="vo-search" id="art-search" placeholder="Search articles (e.g. sleep, magnesium, HRT)" aria-label="Search articles">
+    <div id="art-qa" class="vo-art-qa" hidden></div>
     <div id="art-list"><!--VO:ARTICLES all--><!--/VO:ARTICLES--></div>
     <div style="margin-top:56px"><!--VO:SUGGEST--><!--/VO:SUGGEST--></div>
     <p class="vo-empty" id="art-empty">No articles match that yet. Try another word, or <a href="/about#contact">tell Sarah what you'd like her to write about</a>.</p>
@@ -32,11 +33,18 @@ description: Every VelaOra article in one place: perimenopause, menopause, ferti
 (function(){
   var chips=document.querySelectorAll('.vo-chip'), q=document.getElementById('art-search'), f='all';
   var cards=document.querySelectorAll('#art-list .vo-card'), empty=document.getElementById('art-empty');
-  var params=new URLSearchParams(location.search); if(params.get('topic')) f=params.get('topic');
+  var params=new URLSearchParams(location.search); if(params.get('topic')) f=params.get('topic'); if(params.get('q')) q.value=params.get('q');
+  var qaBox=document.getElementById('art-qa'), qa=null;
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function questions(t){ if(!t||t.length<2){qaBox.hidden=true;return;}
+    var go=function(){ var hits=qa.filter(function(i){return i.k==='Question'&&(i.t+' '+i.d).toLowerCase().indexOf(t)>-1;}).slice(0,4);
+      qaBox.innerHTML=hits.length?'<h3>Quick answers</h3>'+hits.map(function(i){return '<a href="'+esc(i.u)+'"><strong>'+esc(i.t)+'</strong><span>'+esc(i.d)+'</span></a>';}).join(''):'';
+      qaBox.hidden=!hits.length; };
+    if(qa) return go(); fetch('/search-index.json').then(function(r){return r.json();}).then(function(d){qa=d;go();}).catch(function(){qa=[];}); }
   function apply(){ var t=q.value.trim().toLowerCase(), shown=0;
-    cards.forEach(function(c){ var ok=(f==='all'||c.dataset.topics.split(' ').indexOf(f)>-1)&&(!t||c.dataset.text.indexOf(t)>-1); c.style.display=ok?'':'none'; if(ok)shown++; });
+    cards.forEach(function(c){ var ok=!c.classList.contains('vo-unreleased')&&(f==='all'||c.dataset.topics.split(' ').indexOf(f)>-1)&&(!t||c.dataset.text.indexOf(t)>-1); c.style.display=ok?'':'none'; if(ok)shown++; });
     chips.forEach(function(ch){ ch.setAttribute('aria-pressed', ch.dataset.f===f?'true':'false'); });
-    empty.style.display=shown?'none':'block'; }
+    empty.style.display=shown?'none':'block'; questions(t); }
   chips.forEach(function(ch){ ch.addEventListener('click',function(){ f=ch.dataset.f; apply(); }); });
   q.addEventListener('input',apply);
   q.addEventListener('change',function(){ if(typeof gtag==='function'&&q.value) gtag('event','search',{search_term:q.value}); });
