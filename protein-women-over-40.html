@@ -63,7 +63,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-WS37E8T1E5');
+  try{var q=location.search;if(/[?&]owner=0/.test(q))localStorage.removeItem('vo_owner');if(/[?&]owner=1/.test(q))localStorage.setItem('vo_owner','1');if(localStorage.getItem('vo_owner')==='1')window['ga-disable-G-WS37E8T1E5']=true;}catch(e){}gtag('config', 'G-WS37E8T1E5');
 </script>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
