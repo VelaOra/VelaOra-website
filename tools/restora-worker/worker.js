@@ -18,7 +18,7 @@
  *   - Rate limit  RESTORA_LIMITER     (binding; see deployment notes)
  */
 
-const MODEL = "claude-sonnet-4-6";
+const MODEL = "claude-haiku-4-5"; // cheapest current model; was claude-sonnet-4-6
 
 const ALLOWED_ORIGINS = [
   "https://velaora.co.nz",
