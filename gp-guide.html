@@ -82,24 +82,7 @@
 
 <section class="vo-section" style="background:var(--vo-cream);padding-top:56px">
   <div class="vo-wrap">
-    <div class="vo-quiz" id="gate">
-      <span class="vo-eyebrow">Read it now, free</span>
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.2vw,34px);font-weight:500;margin:0 0 10px">Pop in your email and the guide opens straight away</h2>
-      <ul class="vo-ticks">
-        <li>A simple symptom tracker to fill in before you go</li>
-        <li>The exact phrases that get taken seriously</li>
-        <li>What a "normal" blood test does and doesn't mean</li>
-        <li>Your rights as a patient, and what to do if you're dismissed</li>
-      </ul>
-      <form class="vo-form" data-vo-lead="gp-guide-page" data-vo-after="stay" id="gp-form">
-        <input type="email" name="email" placeholder="Your email address" aria-label="Email address" required>
-        <button type="submit" class="vo-btn vo-btn-teal">Open the guide</button>
-      </form>
-      <p class="vo-msg" role="status"></p>
-      <p class="vo-fine">You'll also get Sarah's occasional emails. No spam, unsubscribe any time.</p>
-    </div>
-
-    <article class="vo-quiz" id="guide" hidden style="max-width:820px">
+    <article class="vo-quiz" id="guide" style="max-width:820px">
   <span class="tag tag-teal">Free Guide</span>
   <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,40px);margin:16px 0 24px;line-height:1.2;">How to Walk Into Your GP Appointment and Actually Get Heard</h2>
   <div style="display:flex;align-items:center;gap:16px;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border);">
@@ -221,16 +204,16 @@
     </article>
   </div>
 </section>
-<script>
-(function(){
-  function unlocked(){ try { return localStorage.getItem('velaora_gp_unlocked') === '1'; } catch(e) { return false; } }
-  function reveal(){ document.getElementById('gate').hidden = true; var g = document.getElementById('guide'); g.hidden = false;
-    if (location.hash === '#guide' || reveal.scroll) g.scrollIntoView({behavior:'smooth'}); if (typeof gtag==='function') gtag('event','gp_guide_view'); }
-  if (unlocked()) reveal();
-  document.getElementById('gp-form').addEventListener('vo:done', function(){ reveal.scroll = true; reveal(); });
-})();
-</script>
-<style>@media print{.vo-header,.vo-footer,.vo-hero,#gate,.vo-hero-actions{display:none!important}#guide{border:0;padding:0}}</style>
+<section class="vo-section" style="padding-top:0">
+  <div class="vo-wrap" style="max-width:820px;text-align:center">
+    <span class="vo-eyebrow">Keep this handy</span>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;margin:0 0 10px">Get Sarah's free articles by email</h2>
+    <p style="color:var(--vo-light);margin:0 auto 18px;max-width:560px">Honest, science-backed reading for NZ and Australian women. Your welcome email includes a link back to this guide. Unsubscribe any time.</p>
+    <div class="vo-substack vo-center"><iframe src="https://velaora.substack.com/embed" title="Subscribe to VelaOra, free" loading="lazy" scrolling="no"></iframe></div>
+  </div>
+</section>
+<script>if (typeof gtag==='function') gtag('event','gp_guide_view');</script>
+<style>@media print{.vo-header,.vo-footer,.vo-hero,.vo-hero-actions,.vo-substack{display:none!important}#guide{border:0;padding:0}}</style>
 </main>
 <!--VO:FOOTER-->
 <footer class="vo-footer">
@@ -241,11 +224,8 @@
         <p>Honest, science-backed articles for NZ and Australian women, from Sarah. Free, and you can unsubscribe any time.</p>
       </div>
       <div>
-        <form class="vo-form" action="https://velaora.substack.com/subscribe" method="get" target="_blank" data-vo-track="newsletter_footer">
-          <input type="email" name="email" placeholder="Your email address" aria-label="Email address" required>
-          <button type="submit" class="vo-btn vo-btn-gold">Join free</button>
-        </form>
-        <p class="vo-fine">Prefer something practical first? <a href="/gp-guide">Get the free GP appointment guide</a> or <a href="/quiz">take the 2-minute symptom quiz</a>.</p>
+        <div class="vo-substack"><iframe src="https://velaora.substack.com/embed" title="Subscribe to VelaOra, free" loading="lazy" scrolling="no"></iframe></div>
+        <p class="vo-fine">Prefer something practical first? <a href="/gp-guide">Read the free GP appointment guide</a> or <a href="/quiz">take the 2-minute symptom quiz</a>.</p>
       </div>
     </div>
   </div>
@@ -302,14 +282,11 @@
 <div class="vo-pop" id="vo-pop" role="dialog" aria-modal="true" aria-labelledby="vo-pop-title">
   <div class="vo-pop-box">
     <button class="vo-pop-x" type="button" aria-label="Close">×</button>
-    <span class="vo-eyebrow">Free guide</span>
-    <h3 id="vo-pop-title">Walk into your GP appointment prepared</h3>
-    <p>What to say, what to track, and what to ask for, so you actually get heard. Free, straight away.</p>
-    <form class="vo-form" data-vo-lead="gp-guide-popup">
-      <input type="email" name="email" placeholder="Your email address" aria-label="Email address" required>
-      <button type="submit" class="vo-btn vo-btn-teal">Get the guide</button>
-    </form>
-    <p class="vo-msg" role="status"></p>
+    <span class="vo-eyebrow">Free from Sarah</span>
+    <h3 id="vo-pop-title">Real information, in your inbox</h3>
+    <p>Honest, science-backed articles for NZ and Australian women, plus the free GP appointment guide in your welcome email.</p>
+    <div class="vo-substack"><iframe src="https://velaora.substack.com/embed" title="Subscribe to VelaOra, free" loading="lazy" scrolling="no"></iframe></div>
+    <p class="vo-fine" style="margin-top:12px"><a href="/gp-guide">Or read the GP guide now →</a></p>
     <button class="vo-pop-no" type="button">No thanks</button>
   </div>
 </div>
