@@ -24,12 +24,6 @@ const ALLOWED_ORIGINS = [
   "https://velaora.co.nz",
   "https://www.velaora.co.nz",
 ];
-// Netlify deploy previews / branch deploys of the VelaOra site, e.g.
-// https://deploy-preview-3--SITENAME.netlify.app — set SITENAME below.
-const NETLIFY_SITE = "velaora";
-const PREVIEW_ORIGIN = new RegExp(
-  "^https://[a-z0-9-]+--" + NETLIFY_SITE + "\\.netlify\\.app$"
-);
 
 const MAX_BODY_BYTES = 20000;
 const MAX_TURNS = 20;          // coach: messages kept per request
@@ -126,7 +120,7 @@ function fromLegacy(body) {
 
 // ── HTTP helpers ───────────────────────────────────────────────────────────
 function originAllowed(origin) {
-  return !!origin && (ALLOWED_ORIGINS.includes(origin) || PREVIEW_ORIGIN.test(origin));
+  return !!origin && ALLOWED_ORIGINS.includes(origin);
 }
 
 function cors(origin) {
