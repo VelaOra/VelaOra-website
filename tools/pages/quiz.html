@@ -75,24 +75,9 @@ description: Answer a few quick questions about your cycle and symptoms to see w
         </div>
       </div>
 
-      <div class="vo-q" data-q="gate">
-        <span class="vo-eyebrow">Your results are ready</span>
-        <h2>Where should we send your summary?</h2>
-        <p class="vo-help">We'll show your results now, and send you the free GP appointment guide so you can take your answers to your doctor.</p>
-        <form class="vo-form" data-vo-lead="quiz" data-vo-after="stay" id="quiz-form">
-          <input type="text" name="name" placeholder="First name" aria-label="First name">
-          <input type="email" name="email" placeholder="Your email address" aria-label="Email address" required>
-          <input type="hidden" name="_subject" value="VelaOra quiz result">
-          <input type="hidden" name="quiz_answers" id="quiz-answers">
-          <button type="submit" class="vo-btn vo-btn-teal">Show my results</button>
-        </form>
-        <p class="vo-msg" role="status"></p>
-        <p class="vo-fine">No spam. Unsubscribe any time. <button type="button" id="quiz-skip" class="vo-back" style="padding:0;text-decoration:underline">Skip, just show my results</button></p>
-      </div>
-
       <div class="vo-q" data-q="result" id="quiz-result" aria-live="polite"></div>
     </div>
-    <p class="vo-fine" style="text-align:center;max-width:620px;margin:22px auto 0">This quiz is general information, not a medical assessment. Your answers stay in your browser unless you choose to send them with your email.</p>
+    <p class="vo-fine" style="text-align:center;max-width:620px;margin:22px auto 0">This quiz is general information, not a medical assessment. Your answers stay in your browser. Nothing you tick is sent to VelaOra.</p>
   </div>
 </section>
 
@@ -105,6 +90,7 @@ description: Answer a few quick questions about your cycle and symptoms to see w
     bar.style.width = Math.min(100, (i / 4) * 100) + '%';
     var top = document.getElementById('quiz').getBoundingClientRect().top + window.scrollY - 90;
     if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
+    if (steps[cur].dataset.q === 'result') result();
     if (typeof gtag === 'function') gtag('event', 'quiz_step', { step: steps[cur].dataset.q });
   }
   steps.forEach(function (st, i) {
@@ -156,6 +142,7 @@ description: Answer a few quick questions about your cycle and symptoms to see w
       (imp === 'lot' ? '<p><strong>You said these are affecting your life a lot.</strong> You don\'t have to just put up with that. Book a longer GP appointment if you can, and take your list.</p>' : '') +
       '<div class="vo-hero-actions" style="margin:18px 0 6px"><a class="vo-btn vo-btn-teal" href="/gp-guide#guide">Open the free GP guide</a><a class="vo-btn vo-btn-ghost" href="' + link[0] + '">' + link[1] + '</a></div>' +
       '<div class="vo-note">This isn\'t a diagnosis. Many of these symptoms overlap with other things, like thyroid changes, low iron, stress or sleep problems, so it\'s always worth talking to your GP.</div>' +
+      '<div class="vo-quiz-sub" style="margin:24px 0 8px"><p style="margin:0 0 10px"><strong>Want Sarah\'s free articles by email?</strong> Your welcome email includes the GP appointment guide.</p><div class="vo-substack vo-center"><iframe src="https://velaora.substack.com/embed" title="Subscribe to VelaOra, free" loading="lazy" scrolling="no"></iframe></div></div>' +
       '<div class="vo-redflag"><strong>See your GP promptly</strong> if you have any bleeding after your periods have stopped for 12 months, very heavy bleeding, or bleeding between periods or after sex.</div>';
     document.getElementById('quiz-result').innerHTML = html;
     bar.style.width = '100%';
@@ -163,12 +150,5 @@ description: Answer a few quick questions about your cycle and symptoms to see w
     return title;
   }
 
-  var form = document.getElementById('quiz-form');
-  form.addEventListener('submit', function () {
-    var s = symptoms();
-    document.getElementById('quiz-answers').value = 'Age: ' + answers.age + ' | Cycle: ' + answers.cycle + ' | Impact: ' + answers.impact + ' | Symptoms (' + s.length + '): ' + s.join(', ');
-  }, true);
-  form.addEventListener('vo:done', function () { result(); go(steps.length - 1); });
-  document.getElementById('quiz-skip').addEventListener('click', function () { result(); go(steps.length - 1); });
 })();
 </script>

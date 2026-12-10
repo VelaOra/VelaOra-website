@@ -203,9 +203,9 @@ body {
       <h2>What Information We Collect</h2>
       <p>We collect only what is necessary to provide our services:</p>
       <ul>
-        <li><strong>Email address and name</strong> — when you subscribe to VelaOra, submit a contact form, or sign up for a paid product such as Restora.</li>
+        <li><strong>Email address and name</strong> — when you subscribe to our newsletter (through Substack) or send us a message through a contact form.</li>
         <li><strong>Website usage data</strong> — anonymous analytics data collected via Google Analytics (pages visited, time on site, device type). This does not identify you personally.</li>
-        <li><strong>Form submissions</strong> — messages sent through our contact and subscription forms are processed by Formspree, our third-party form provider.</li>
+        <li><strong>Form submissions</strong> — messages sent through our contact, question and suggestion forms are processed by Formspree, our third-party form provider. Newsletter sign-ups go directly to Substack.</li>
         <li><strong>Payment information</strong> — if you purchase a VelaOra product, payment is processed by our third-party payment provider. We do not store your card details on our servers.</li>
       </ul>
       <p>We do not collect sensitive personal information (such as health data, ethnicity, or government identifiers) unless you voluntarily share it with us.</p>
@@ -223,7 +223,7 @@ body {
       <h2>Who We Share Your Information With</h2>
       <p>We use a small number of trusted third-party services to operate VelaOra:</p>
       <ul>
-        <li><strong>Formspree</strong> — processes contact and subscription form submissions. <a href="https://formspree.io/legal/privacy-policy" target="_blank">Formspree Privacy Policy</a>.</li>
+        <li><strong>Formspree</strong> — processes contact, question and suggestion form submissions. <a href="https://formspree.io/legal/privacy-policy" target="_blank">Formspree Privacy Policy</a>.</li>
         <li><strong>Google Analytics</strong> — anonymous website usage analytics. <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a>. You can opt out via the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank">Google Analytics opt-out browser add-on</a>.</li>
         <li><strong>Substack</strong> — used to send our newsletter. If you subscribe, your email address is stored by Substack in accordance with <a href="https://substack.com/privacy">their privacy policy</a>.</li>
         <li><strong>Payment processor</strong> — if applicable, your payment details are handled by our payment provider and subject to their privacy policy.</li>
@@ -272,11 +272,8 @@ body {
         <p>Honest, science-backed articles for NZ and Australian women, from Sarah. Free, and you can unsubscribe any time.</p>
       </div>
       <div>
-        <form class="vo-form" action="https://velaora.substack.com/subscribe" method="get" target="_blank" data-vo-track="newsletter_footer">
-          <input type="email" name="email" placeholder="Your email address" aria-label="Email address" required>
-          <button type="submit" class="vo-btn vo-btn-gold">Join free</button>
-        </form>
-        <p class="vo-fine">Prefer something practical first? <a href="/gp-guide">Get the free GP appointment guide</a> or <a href="/quiz">take the 2-minute symptom quiz</a>.</p>
+        <div class="vo-substack"><iframe src="https://velaora.substack.com/embed" title="Subscribe to VelaOra, free" loading="lazy" scrolling="no"></iframe></div>
+        <p class="vo-fine">Prefer something practical first? <a href="/gp-guide">Read the free GP appointment guide</a> or <a href="/quiz">take the 2-minute symptom quiz</a>.</p>
       </div>
     </div>
   </div>
@@ -333,14 +330,11 @@ body {
 <div class="vo-pop" id="vo-pop" role="dialog" aria-modal="true" aria-labelledby="vo-pop-title">
   <div class="vo-pop-box">
     <button class="vo-pop-x" type="button" aria-label="Close">×</button>
-    <span class="vo-eyebrow">Free guide</span>
-    <h3 id="vo-pop-title">Walk into your GP appointment prepared</h3>
-    <p>What to say, what to track, and what to ask for, so you actually get heard. Free, straight away.</p>
-    <form class="vo-form" data-vo-lead="gp-guide-popup">
-      <input type="email" name="email" placeholder="Your email address" aria-label="Email address" required>
-      <button type="submit" class="vo-btn vo-btn-teal">Get the guide</button>
-    </form>
-    <p class="vo-msg" role="status"></p>
+    <span class="vo-eyebrow">Free from Sarah</span>
+    <h3 id="vo-pop-title">Real information, in your inbox</h3>
+    <p>Honest, science-backed articles for NZ and Australian women, plus the free GP appointment guide in your welcome email.</p>
+    <div class="vo-substack"><iframe src="https://velaora.substack.com/embed" title="Subscribe to VelaOra, free" loading="lazy" scrolling="no"></iframe></div>
+    <p class="vo-fine" style="margin-top:12px"><a href="/gp-guide">Or read the GP guide now →</a></p>
     <button class="vo-pop-no" type="button">No thanks</button>
   </div>
 </div>

@@ -448,3 +448,8 @@ a.vo-upnext .vo-card-link{margin-top:auto}
 .vo-move-wt{background:#EEF6F3;border-radius:12px;padding:10px 12px;margin:0!important}
 .vo-move-wt span{font-size:13.5px;color:#5b6b66}
 @media print{.vo-move{break-inside:avoid}}
+
+/* Substack signup embed (all email signups go to Substack) */
+.vo-substack{width:100%;max-width:480px}
+.vo-substack.vo-center{margin-left:auto;margin-right:auto}
+.vo-substack iframe{display:block;width:100%;height:320px;border:0;border-radius:16px;background:#fff}

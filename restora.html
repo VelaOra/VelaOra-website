@@ -60,7 +60,6 @@
       white:         "#FFFFFF",
     };
 
-    const PASSWORD = "Velaora2026";
 
     // ─── Global CSS ───────────────────────────────────────────────────────────
     const GLOBAL_CSS = `
@@ -200,30 +199,10 @@
     ];
 
     function PasswordGate({ onUnlock }) {
-      const [val, setVal] = useState("");
-      const [error, setError] = useState(false);
-      const [show, setShow] = useState(false);
-      const [focused, setFocused] = useState(false);
-      const [email, setEmail] = useState("");
-      const [sending, setSending] = useState(false);
-      const [emailErr, setEmailErr] = useState("");
-      const joinFree = () => {
-        const e = email.trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { setEmailErr("Please enter a valid email address"); return; }
-        setSending(true); setEmailErr("");
-        const data = new FormData();
-        data.append("email", e); data.append("source", "restora-gate"); data.append("page", location.pathname);
-        data.append("_subject", "New Restora free access signup");
-        fetch("https://formspree.io/f/mrevbyoa", { method:"POST", body:data, headers:{ Accept:"application/json" } })
-          .then(r => { if (!r.ok) throw new Error("bad");
-            try { localStorage.setItem("restora_access", "1"); localStorage.setItem("vo_subscribed", "1"); } catch (x) {}
-            if (typeof gtag === "function") gtag("event", "generate_lead", { source: "restora-gate" });
-            onUnlock(); })
-          .catch(() => { setSending(false); setEmailErr("Sorry, that didn't send. Please try again."); });
-      };
-      const attempt = () => {
-        if (val === PASSWORD) { try { localStorage.setItem("restora_access", "1"); } catch (e) {} onUnlock(); }
-        else { setError(true); setTimeout(() => setError(false), 2200); setVal(""); }
+      const start = () => {
+        try { localStorage.setItem("restora_access", "1"); } catch (e) {}
+        if (typeof gtag === "function") gtag("event", "restora_start");
+        onUnlock();
       };
       return (
         <div style={{ minHeight:"100vh", background:C.bgDeep, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:28, fontFamily:"Inter, sans-serif", position:"relative", overflow:"hidden" }}>
@@ -251,23 +230,16 @@
             </div>
             <p style={{ color:C.muted, fontSize:13, marginBottom:52, textAlign:"center", maxWidth:260, lineHeight:1.85 }}>Evidence-based sleep support rooted in CBT-I principles, for women who deserve better rest.</p>
             <div style={{ width:"100%", background:C.glass, border:`1px solid ${C.glassBorder}`, borderRadius:22, padding:"28px 24px", backdropFilter:"blur(24px)", WebkitBackdropFilter:"blur(24px)" }}>
-              <div style={{ position:"relative", marginBottom:12 }}>
-                <input type={show?"text":"password"} value={val} onChange={e=>setVal(e.target.value)} onKeyDown={e=>e.key==="Enter"&&attempt()} onFocus={()=>setFocused(true)} onBlur={()=>setFocused(false)} placeholder="Enter access code"
-                  style={{ width:"100%", padding:"15px 50px 15px 20px", background:"rgba(255,255,255,0.04)", border:`1.5px solid ${error?C.rose+"90":focused?C.sage+"70":C.glassBorder}`, borderRadius:14, color:C.charcoal, fontSize:15, transition:"border-color 0.25s ease" }} />
-                <button onClick={()=>setShow(!show)} style={{ position:"absolute", right:16, top:"50%", transform:"translateY(-50%)", background:"none", border:"none", color:C.muted, cursor:"pointer", fontSize:12, padding:4 }}>{show?"Hide":"Show"}</button>
-              </div>
-              {error && <p style={{ color:C.rose, fontSize:13, marginBottom:10, textAlign:"center", animation:"fadeIn 0.3s ease" }}>Incorrect code — please try again</p>}
-              <button onClick={attempt} style={{ width:"100%", padding:"15px", background:`linear-gradient(140deg, ${C.gold}, #C49A2A, ${C.rose})`, border:"none", borderRadius:14, color:C.bgDeep, fontSize:15, fontWeight:600, cursor:"pointer", letterSpacing:0.5, boxShadow:`0 6px 32px rgba(216,183,108,0.45)`, transition:"transform 0.18s ease, box-shadow 0.18s ease" }}
+              <p style={{ color:C.charcoal, fontSize:15, fontWeight:600, marginBottom:4, textAlign:"center" }}>Free for everyone</p>
+              <p style={{ color:C.mid, fontSize:13, marginBottom:16, textAlign:"center", lineHeight:1.6 }}>No sign-up and no credit card. Your progress is saved in this browser.</p>
+              <button onClick={start} style={{ width:"100%", padding:"15px", background:`linear-gradient(140deg, ${C.gold}, #C49A2A, ${C.rose})`, border:"none", borderRadius:14, color:C.bgDeep, fontSize:15, fontWeight:600, cursor:"pointer", letterSpacing:0.5, boxShadow:`0 6px 32px rgba(216,183,108,0.45)`, transition:"all 0.3s ease" }}
                 onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow=`0 12px 40px rgba(216,183,108,0.60)`;}}
-                onMouseLeave={e=>{e.currentTarget.style.transform="";e.currentTarget.style.boxShadow=`0 6px 32px rgba(216,183,108,0.45)`;}}>Enter</button>
+                onMouseLeave={e=>{e.currentTarget.style.transform="";e.currentTarget.style.boxShadow=`0 6px 32px rgba(216,183,108,0.45)`;}}>Start Restora</button>
             </div>
             <div style={{ width:"100%", background:C.glass, border:`1px solid ${C.borderActive}`, borderRadius:22, padding:"24px 24px", marginTop:16, backdropFilter:"blur(24px)", WebkitBackdropFilter:"blur(24px)" }}>
-              <p style={{ color:C.charcoal, fontSize:15, fontWeight:600, marginBottom:4, textAlign:"center" }}>No access code? Try Restora free</p>
-              <p style={{ color:C.mid, fontSize:13, marginBottom:14, textAlign:"center", lineHeight:1.6 }}>Enter your email for instant access. No credit card needed.</p>
-              <input type="email" value={email} onChange={e=>setEmail(e.target.value)} onKeyDown={e=>e.key==="Enter"&&joinFree()} placeholder="Your email address" aria-label="Your email address"
-                style={{ width:"100%", padding:"15px 20px", background:"rgba(255,255,255,0.04)", border:`1.5px solid ${emailErr?C.rose+"90":C.glassBorder}`, borderRadius:14, color:C.charcoal, fontSize:15, marginBottom:12 }} />
-              {emailErr && <p style={{ color:C.rose, fontSize:13, marginBottom:10, textAlign:"center" }}>{emailErr}</p>}
-              <button onClick={joinFree} disabled={sending} style={{ width:"100%", padding:"15px", background:`linear-gradient(140deg, ${C.sage}, ${C.sageMid})`, border:"none", borderRadius:14, color:C.bgDeep, fontSize:15, fontWeight:600, cursor:"pointer", letterSpacing:0.5 }}>{sending ? "Opening Restora…" : "Get free access"}</button>
+              <p style={{ color:C.charcoal, fontSize:15, fontWeight:600, marginBottom:4, textAlign:"center" }}>Want Sarah's free articles too?</p>
+              <p style={{ color:C.mid, fontSize:13, marginBottom:14, textAlign:"center", lineHeight:1.6 }}>Optional. Unsubscribe any time.</p>
+              <iframe src="https://velaora.substack.com/embed" title="Subscribe to VelaOra, free" loading="lazy" scrolling="no" style={{ display:"block", width:"100%", height:320, border:0, borderRadius:16, background:"#fff" }} />
             </div>
             <p style={{ color:C.muted, fontSize:11, marginTop:32, textAlign:"center", lineHeight:1.7, opacity:0.7 }}>Access provided by Velaora · a women's health & wellness platform</p>
           </div>
