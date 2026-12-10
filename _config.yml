@@ -1,0 +1,14 @@
+# GitHub Pages (Jekyll) settings for velaora.co.nz.
+# The site is plain HTML; Jekyll only copies files. This list keeps build
+# tools, templates, drafts and repo files from being published on the site.
+# (They stay in the repository.)
+exclude:
+  - tools/
+  - partials/
+  - README.md
+  - creatine-article-medium-substack.md
+  - .github/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/

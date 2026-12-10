@@ -1,14 +1,2 @@
 /wellbeing  /anxiety  301
 /stress     /anxiety  301
-
-# Phase 1 (Dec 2026): unfinished fertility fragment retired
-/velaora-article-13-fertility       /fertility-over-40-supplements-nz  301!
-/velaora-article-13-fertility.html  /fertility-over-40-supplements-nz  301!
-
-# Phase 1 (Dec 2026): build sources, drafts and repo files are not public pages
-/tools/*      /not-found  404!
-/partials/*   /not-found  404!
-/netlify/*    /not-found  404!
-/README.md    /not-found  404!
-/CNAME        /not-found  404!
-/creatine-article-medium-substack.md  /not-found  404!

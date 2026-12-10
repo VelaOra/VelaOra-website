@@ -1,0 +1,53 @@
+# Publishes scheduled articles on their release date.
+#
+# Every morning (about 6:30am NZ summer time / 5:30am winter time) this
+# re-runs tools/build.py. An article in tools/articles.json whose date is
+# today becomes public: its page is built, and it is added to the article
+# lists, sitemap, site search and llms.txt. If nothing is due, nothing is
+# committed and the site is not redeployed.
+#
+# Run it by hand from GitHub → Actions → Scheduled release → Run workflow.
+name: Scheduled release
+
+on:
+  schedule:
+    - cron: "30 17 * * *"   # 17:30 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: scheduled-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build site
+        run: python3 tools/build.py
+
+      - name: Commit if an article was released
+        id: commit
+        run: |
+          # sitemap.xml dates change every day; only commit when something else changed
+          if [ -z "$(git status --porcelain -- . ':(exclude)sitemap.xml')" ]; then
+            echo "Nothing due today."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Scheduled release $(TZ=Pacific/Auckland date +%F)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Ask GitHub Pages to redeploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will rebuild from the push."
