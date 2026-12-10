@@ -7,7 +7,6 @@ exclude:
   - partials/
   - README.md
   - creatine-article-medium-substack.md
-  - .github/
   - Gemfile
   - Gemfile.lock
   - node_modules/

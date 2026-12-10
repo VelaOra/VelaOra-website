@@ -33,13 +33,6 @@ import datetime
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=13))).strftime('%Y-%m-%d')
 # Newest first, by release date
 ARTICLES.sort(key=lambda a: a['date'], reverse=True)
-# Scheduled release: an article dated after today (NZ time) is not published
-# anywhere yet — no page, no cards, not in the sitemap, search or llms.txt.
-# The daily GitHub Action (.github/workflows/scheduled-release.yml) re-runs
-# this build each morning, so it appears automatically on its date.
-ALL_ARTICLES = ARTICLES
-UNRELEASED = {a['slug'] for a in ALL_ARTICLES if a['date'] > TODAY}
-ARTICLES = [a for a in ALL_ARTICLES if a['slug'] not in UNRELEASED]
 
 
 def card(a, lazy=True):
@@ -215,15 +208,6 @@ def search_index():
     (ROOT / 'search-index.json').write_text(json.dumps(items, ensure_ascii=False))
 
 
-def hide_unreleased_links(body):
-    """Until an article is released, drop links to it from pages built from tools/pages
-    (the source keeps them, so they come back automatically on release day)."""
-    for slug in UNRELEASED:
-        body = re.sub(r'[ \t]*<p class="vo-qa-more"><a href="/' + re.escape(slug) + r'">.*?</a></p>\n?', '', body)
-        body = re.sub(r'<a href="/' + re.escape(slug) + r'"[^>]*>(.*?)</a>', r'\1', body, flags=re.S)
-    return body
-
-
 def build_page(src):
     text = src.read_text()
     meta, body = text.split('\n---\n', 1)
@@ -237,7 +221,6 @@ def build_page(src):
                        image=m.get('image', SITE + '/og-image.png'), extra_head=extra)
     if m.get('type') == 'article':
         page = page.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
-    body = hide_unreleased_links(body)
     page += '<!--VO:HEADER-->\n<!--/VO:HEADER-->\n<main id="main">\n' + body.strip() + '\n</main>\n<!--VO:FOOTER-->\n<!--/VO:FOOTER-->\n</body>\n</html>\n'
     out = ROOT / (slug + '.html')
     out.write_text(apply_layout(page, out.name))
@@ -259,24 +242,8 @@ def sitemap(pages):
                                       + '\n'.join(rows) + '\n</urlset>\n')
 
 
-def llms():
-    """Refresh the '## Articles' list at the end of llms.txt (released articles only)."""
-    f = ROOT / 'llms.txt'
-    if not f.exists() or '\n## Articles\n' not in f.read_text():
-        return
-    head = f.read_text().split('\n## Articles\n')[0]
-    rows = [f"- [{a['title']}](https://velaora.co.nz/{a['slug']}): {a['blurb']}" for a in ARTICLES]
-    f.write_text(head + '\n## Articles\n' + '\n'.join(rows) + '\n')
-
-
 def main():
-    built = []
-    for p in sorted((TOOLS / 'pages').glob('*.html')):
-        if p.stem in UNRELEASED:
-            # Not released yet: make sure no public copy exists.
-            (ROOT / (p.stem + '.html')).unlink(missing_ok=True)
-            continue
-        built.append(build_page(p))
+    built = [build_page(p) for p in sorted((TOOLS / 'pages').glob('*.html'))]
     for f in sorted(ROOT.glob('*.html')):
         if f.name in built or f.name in SKIP:
             continue
@@ -286,9 +253,6 @@ def main():
             f.write_text(new)
     sitemap(built)
     search_index()
-    llms()
-    if UNRELEASED:
-        print('scheduled (not yet public):', ', '.join(sorted(UNRELEASED)))
     print('built:', ', '.join(built))
 
 
