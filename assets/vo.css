@@ -455,3 +455,10 @@ a.vo-upnext .vo-card-link{margin-top:auto}
 .vo-substack.vo-center{margin-left:auto;margin-right:auto}
 .vo-substack iframe{display:block;width:100%;height:320px;border:0;border-radius:16px;background:#fff}
 .vo-nav>a,.vo-dd-btn{line-height:1.2}
+/* Light, bright banner for all section pages (matches articles and homepage) */
+.vo-hero:not(.vo-art-hero){background:linear-gradient(120deg,#E3F7F1 0%,#F4FBF8 45%,#FFF1EA 80%,#FFE9EF 100%);color:var(--fr-ink)}
+.vo-hero:not(.vo-art-hero)::after,.vo-hero:not(.vo-art-hero) .vo-hero-bg{display:none}
+.vo-hero:not(.vo-art-hero) h1{color:var(--fr-ink)}.vo-hero:not(.vo-art-hero) h1 em{color:var(--fr-teal-ink)}
+.vo-hero:not(.vo-art-hero) p{color:var(--fr-mid)}
+.vo-hero:not(.vo-art-hero) .vo-crumbs,.vo-hero:not(.vo-art-hero) .vo-crumbs a{color:var(--fr-teal-ink)}
+.vo-hero:not(.vo-art-hero) .vo-eyebrow{color:var(--fr-coral);background:none}
