@@ -54,7 +54,8 @@
 .vo-drawer a{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--vo-border);font-size:17px;font-weight:600;color:var(--vo-text);text-decoration:none}
 .vo-drawer a .vo-dot{width:9px;height:9px;border-radius:50%}
 .vo-drawer .vo-cta{display:block;text-align:center;margin-top:24px;border:0;color:#fff;font-size:14px;padding:15px}
-@media(max-width:1060px){.vo-nav,.vo-header>.vo-cta{display:none}.vo-burger{display:block}}
+@media(max-width:1300px){.vo-nav,.vo-header>.vo-cta{display:none}.vo-burger{display:block}}
+.vo-nav>a,.vo-dd-btn{white-space:nowrap}
 
 /* ---------- SHARED CARDS ---------- */
 .vo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}

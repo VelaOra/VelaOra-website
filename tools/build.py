@@ -198,7 +198,9 @@ def search_index():
                           ('anxiety', 'Anxiety, stress & wellbeing', 'Calm, movement, breath and nutrition'),
                           ('separation', 'Separation & divorce in NZ', 'Plain-English navigation of the NZ process'),
                           ('gp-guide', 'Free GP appointment guide', 'What to say so you get heard'),
-                          ('quiz', 'Perimenopause symptom quiz', 'Two minutes, free')]:
+                          ('quiz', 'Perimenopause symptom quiz', 'Two minutes, free'),
+                          ('finds', 'VelaOra Finds', 'Good things worth knowing: wellness, deals, books, experiences'),
+                          ('what-to-do', 'What To Do', 'Walks, escapes, classes and things to try in NZ')]:
         items.append({'t': name, 'u': '/' + slug, 'd': d, 'k': 'Page'})
     q = (TOOLS / 'pages' / 'questions.html')
     if q.exists():
@@ -229,7 +231,7 @@ def build_page(src):
 
 def sitemap(pages):
     core = ['index', 'perimenopause', 'menopause', 'fertility', 'anxiety', 'separation', 'articles', 'quiz', 'gp-guide',
-            'picks', 'wellness-club', 'about', 'resources', 'questions', 'restora']
+            'picks', 'wellness-club', 'about', 'resources', 'questions', 'restora', 'finds', 'what-to-do']
     rows = []
     for p in core:
         loc = SITE + ('/' if p == 'index' else '/' + p)
