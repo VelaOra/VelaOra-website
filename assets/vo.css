@@ -463,3 +463,16 @@ a.vo-upnext .vo-card-link{margin-top:auto}
 .vo-hero:not(.vo-art-hero) .vo-crumbs,.vo-hero:not(.vo-art-hero) .vo-crumbs a{color:var(--fr-teal-ink)}
 .vo-hero:not(.vo-art-hero) .vo-eyebrow{color:var(--fr-coral);background:none}
 .vo-dd-menu::before{content:'';position:absolute;left:0;right:0;top:-16px;height:16px}
+/* Homepage "Know your body" topics: light cards with clear topic names */
+#topics .vo-topic{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0;background:#fff;border:1px solid var(--fr-line);color:var(--fr-ink);box-shadow:0 10px 30px rgba(20,168,152,.07);transition:box-shadow .25s,transform .25s}
+#topics .vo-topic:hover{box-shadow:0 16px 40px rgba(20,168,152,.16);transform:translateY(-3px)}
+#topics .vo-topic::before{display:none}
+#topics .vo-topic img{position:static;height:170px;z-index:auto}
+#topics .vo-topic-body{padding:20px 22px 24px}
+#topics .vo-topic .vo-pill{display:block;background:none;border:0;padding:0;margin:0 0 6px;font-size:17px;letter-spacing:.04em;font-weight:800;color:var(--fr-teal-ink);text-transform:none}
+#topics .vo-topic .vo-pill::after{content:' →';color:var(--fr-coral)}
+#topics .vo-topic h3{color:var(--fr-ink);font-size:24px;margin:0 0 4px}
+#topics .vo-topic p{color:var(--fr-mid)}
+@media(max-width:560px){#topics .vo-topic img{height:150px}}
+#topics .vo-topic .vo-pill{font-size:22px;letter-spacing:.01em;margin:0 0 8px}
+#topics .vo-topic h3{font-size:19px;font-style:italic;color:var(--fr-mid)}
