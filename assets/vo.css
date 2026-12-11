@@ -462,3 +462,4 @@ a.vo-upnext .vo-card-link{margin-top:auto}
 .vo-hero:not(.vo-art-hero) p{color:var(--fr-mid)}
 .vo-hero:not(.vo-art-hero) .vo-crumbs,.vo-hero:not(.vo-art-hero) .vo-crumbs a{color:var(--fr-teal-ink)}
 .vo-hero:not(.vo-art-hero) .vo-eyebrow{color:var(--fr-coral);background:none}
+.vo-dd-menu::before{content:'';position:absolute;left:0;right:0;top:-16px;height:16px}
