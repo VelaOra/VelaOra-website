@@ -9,6 +9,7 @@
       "@type": "Organization",
       "@id": "https://velaora.co.nz/#organization",
       "name": "VelaOra",
+      "alternateName": ["Velaora", "VelaOra NZ"],
       "url": "https://velaora.co.nz",
       "logo": {
         "@type": "ImageObject",
@@ -23,7 +24,9 @@
       "email": "hello@velaora.co.nz",
       "sameAs": [
         "https://velaora.substack.com",
-        "https://www.instagram.com/sarah.velaora"
+        "https://www.instagram.com/sarah.velaora",
+        "https://www.pinterest.com/velaorawomen",
+        "https://www.facebook.com/1067229543150166"
       ],
       "knowsAbout": [
         "Perimenopause",

@@ -458,5 +458,48 @@
       "wellbeing",
       "community"
     ]
+  },
+  {
+    "slug": "perimenopause-stiff-hands-fingers",
+    "title": "Stiff, Sore Hands in Perimenopause: Why Your Fingers Ache (and What Helps)",
+    "tag": "Hormones & Joints",
+    "img": "https://images.unsplash.com/photo-1455225761879-2ed774963809?auto=format&fit=crop&w=600&q=80",
+    "alt": "Woman's hands wrapped around a warm mug",
+    "mins": 6,
+    "blurb": "Stiff fingers in the morning, sore knuckles, a weaker grip? Hand osteoarthritis rises sharply around menopause. What helps, and when to see your GP.",
+    "date": "2026-12-12",
+    "topics": [
+      "perimenopause",
+      "menopause"
+    ]
+  },
+  {
+    "slug": "menopause-heel-pain-plantar-fasciitis",
+    "title": "Heel Pain in Perimenopause: Plantar Fasciitis, Achilles Pain and the Estrogen Link",
+    "tag": "Hormones & Joints",
+    "img": "https://images.unsplash.com/photo-1569215918045-5a4adad8cd76?auto=format&fit=crop&w=600&q=80",
+    "alt": "Woman walking barefoot along the seashore",
+    "mins": 6,
+    "blurb": "Sharp heel pain with your first steps in the morning? Why it's so common in your 40s and 50s, and the heel-raise exercise that beat stretching in trials.",
+    "date": "2026-12-12",
+    "topics": [
+      "perimenopause",
+      "menopause"
+    ]
+  },
+  {
+    "slug": "supplements-menopause-joint-pain",
+    "title": "Supplements for Menopause Joint Pain: What the Evidence Actually Says",
+    "tag": "Supplements",
+    "img": "https://images.unsplash.com/photo-1627467959547-8e44da7aa00a?auto=format&fit=crop&w=600&q=80",
+    "alt": "Glass bottles of health supplements on a wooden table",
+    "mins": 7,
+    "blurb": "Turmeric, collagen, glucosamine, omega-3, vitamin D: which have real evidence, which don't, and the safety warnings NZ women should know.",
+    "date": "2026-12-12",
+    "topics": [
+      "menopause",
+      "perimenopause",
+      "supplements"
+    ]
   }
 ]
