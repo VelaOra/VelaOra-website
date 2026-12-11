@@ -50,7 +50,8 @@ def article_block(spec):
         items = ARTICLES
     elif parts[0] == 'latest':
         n = int(parts[1])
-        items = [a for a in ARTICLES if a['date'] > TODAY] + [a for a in ARTICLES if a['date'] <= TODAY][:n]
+        pool = [a for a in ARTICLES if not (len(parts) > 2 and parts[2] == 'health' and a['tag'].startswith('What To Do'))]
+        items = [a for a in pool if a['date'] > TODAY] + [a for a in pool if a['date'] <= TODAY][:n]
         return f'<div class="vo-grid" data-limit="{n}">' + ''.join(card(a) for a in items) + '</div>'
     elif parts[0] == 'topic':
         items = [a for a in ARTICLES if parts[1] in a['topics']][:int(parts[2]) if len(parts) > 2 else 99]
