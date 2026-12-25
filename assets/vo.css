@@ -476,3 +476,43 @@ a.vo-upnext .vo-card-link{margin-top:auto}
 @media(max-width:560px){#topics .vo-topic img{height:150px}}
 #topics .vo-topic .vo-pill{font-size:22px;letter-spacing:.01em;margin:0 0 8px}
 #topics .vo-topic h3{font-size:19px;font-style:italic;color:var(--fr-mid)}
+
+/* Separation & Starting Again */
+main:has(.vo-own-list) ~ .vo-footer .vo-footer-band{display:none}
+.vo-sep-tight{padding:40px 0 56px}
+.vo-sep-guide{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;background:#fff;border:1px solid var(--fr-line);border-radius:var(--vo-radius);padding:36px;scroll-margin-top:90px}
+.vo-sep-guide h2,.vo-sep-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3.6vw,42px);font-weight:500;line-height:1.15;color:var(--fr-ink);margin:0 0 10px}
+.vo-sep-guide p{font-size:16px;line-height:1.7;color:var(--fr-mid);margin:0 0 14px}
+.vo-sep-guide p.vo-fine{font-size:13px;line-height:1.6;margin:10px 0 0}
+.vo-sep-guide p.vo-fine a{color:var(--fr-teal-ink)}
+.vo-sep-guide p.vo-sep-sub{font-family:'Cormorant Garamond',serif;font-size:23px;font-style:italic;line-height:1.3;color:var(--fr-teal-ink)}
+.vo-sep-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.vo-sep-cards a{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--fr-line);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--fr-ink)}
+.vo-sep-cards a:hover,.vo-sep-cards a:focus-visible{border-color:var(--fr-teal);box-shadow:0 8px 24px rgba(20,168,152,.12)}
+.vo-sep-cards strong{font-size:17px}.vo-sep-cards span{font-size:14.5px;color:var(--fr-mid)}
+.vo-sep-topics h2{scroll-margin-top:90px}.vo-sep-topics h2:first-child{margin-top:0}
+.vo-sep-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+@media(max-width:900px){.vo-sep-guide{grid-template-columns:1fr;gap:18px;padding:26px 22px}.vo-sep-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.vo-sep-cards{grid-template-columns:1fr}}
+.vo-sep-guide .vo-form-stack input,#your-question .vo-form-stack input{flex:0 0 auto;width:100%}
+.vo-sep-guide .vo-form-stack button,#your-question .vo-form-stack button{align-self:flex-start}
+/* bright palette for the separation pages */
+.vo-sep{background:#fff}
+.vo-sep .vo-hero:not(.vo-art-hero){background:radial-gradient(circle at 88% 12%,#FFC9B8 0%,rgba(255,201,184,0) 42%),radial-gradient(circle at 68% 95%,#FFE08A 0%,rgba(255,224,138,0) 38%),linear-gradient(120deg,#B9F0E4 0%,#DDF8F1 48%,#FFE4DA 100%)}
+.vo-sep .vo-eyebrow,.vo-sep .vo-hero:not(.vo-art-hero) .vo-eyebrow{color:#C2412A}
+.vo-sep .vo-btn-coral{background:#D9482E;box-shadow:0 8px 22px rgba(255,118,87,.4)}.vo-sep .vo-btn-coral:hover{background:#BE3A22}
+.vo-sep .vo-btn-teal{background:var(--fr-teal-ink);border-color:var(--fr-teal-ink)}.vo-sep .vo-btn-teal:hover{background:#086156}
+.vo-sep .vo-btn-ghost{color:var(--fr-teal-ink);border-color:var(--fr-teal-ink);background:rgba(255,255,255,.65)}.vo-sep .vo-btn-ghost:hover{background:var(--fr-teal-ink);color:#fff}
+.vo-sep .vo-exit{background:#C2412A}
+.vo-sep .vo-crisis{background:#FFF2EB;border-color:#FFC4B3;color:var(--fr-ink)}.vo-sep .vo-crisis a{color:#B5371F}
+.vo-sep .vo-prose{color:#3C4B4F}.vo-sep .vo-prose h2{color:var(--fr-ink)}.vo-sep .vo-prose a{color:var(--fr-teal-ink)}
+.vo-sep-topics h2::before{content:'';display:block;width:54px;height:6px;border-radius:6px;margin-bottom:14px;background:linear-gradient(90deg,var(--fr-teal),var(--fr-aqua))}
+.vo-sep-topics h2:nth-of-type(even)::before{background:linear-gradient(90deg,var(--fr-coral),#FFC94D)}
+.vo-sep-mint{background:#DDF8F1}.vo-sep-peach{background:linear-gradient(120deg,#FFE4DA,#FFF0C9)}
+.vo-sep-cards a{border:0;border-top:6px solid var(--fr-teal)}
+.vo-sep-cards a:nth-child(3n+2){border-top-color:var(--fr-coral)}.vo-sep-cards a:nth-child(3n){border-top-color:#FFC94D}
+.vo-sep-hero-card{border:2px solid var(--fr-aqua);background:linear-gradient(120deg,#fff 55%,#E7F8F3 100%);box-shadow:0 18px 50px rgba(20,168,152,.16)}
+.vo-sep-ticks{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.6;color:var(--fr-mid)}
+.vo-sep-ticks li{position:relative;padding-left:30px;margin-bottom:8px}.vo-sep-ticks strong{color:var(--fr-ink)}
+.vo-sep-ticks li::before{content:'\2713';position:absolute;left:0;font-weight:800;color:var(--fr-teal-ink)}
+.vo-sep .vo-form input:focus{outline-color:var(--fr-teal)}

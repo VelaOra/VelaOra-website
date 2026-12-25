@@ -197,7 +197,7 @@ def search_index():
     for slug, name, d in [('perimenopause', 'Perimenopause: start here', 'Symptoms, timing and what helps'),
                           ('menopause', 'Menopause', 'HRT, testosterone, bones, heart and skin'),
                           ('anxiety', 'Anxiety, stress & wellbeing', 'Calm, movement, breath and nutrition'),
-                          ('separation', 'Separation & divorce in NZ', 'Plain-English navigation of the NZ process'),
+                          ('separation', 'Separation & starting again in NZ', 'Child support, money, children, property, divorce and where to get help'),
                           ('gp-guide', 'Free GP appointment guide', 'What to say so you get heard'),
                           ('quiz', 'Perimenopause symptom quiz', 'Two minutes, free'),
                           ('find-your-people-quiz', 'Find your people quiz', 'Five questions, three ways to meet people'),
