@@ -7,7 +7,7 @@ head: index.head
   <div class="vo-wrap vo-bright-grid">
     <div>
       <span class="vo-bright-pill">✦ For women, by women</span>
-      <h1>Life after 40 starts here.<br><em>Reconnect with yourself. And with other women.</em></h1>
+      <h1>Life after 40 starts here.<br><em>Come back to yourself first. Then find your people.</em></h1>
       <p>Your body changes. Friendships drift. Somewhere in the middle, it's easy to lose yourself. VelaOra is here to help you feel like you again, and find women to laugh with.</p>
       <p class="vo-bright-real">It's real, and it's for you.</p>
       <p class="vo-bright-cred">Started by Sarah, a women's health scientist who's been there. <a href="#about-sarah">Why she uses a pen name</a></p>
@@ -15,7 +15,7 @@ head: index.head
         <a href="#topics" class="vo-btn vo-btn-coral">Understand my body</a>
         <a href="/find-your-people-quiz" class="vo-btn vo-btn-teal">Find my people</a>
       </div>
-      <p class="vo-bright-peri">Could it be perimenopause? <a href="/quiz">Take the 2-minute symptom quiz</a></p>
+      <p class="vo-bright-peri">Could it be perimenopause? <a href="/quiz">Take the 2-minute symptom quiz</a><br>Not sure where to start? <a href="#start-here">Answer one quick question ↓</a></p>
       <ul class="vo-trust"><li>25+ years in women's health</li><li>Science-backed</li><li>Free</li></ul>
     </div>
     <div class="vo-bright-photo">
@@ -24,6 +24,57 @@ head: index.head
   </div>
 </section>
 <style>.vo-bright h1 em{display:block;font-size:.6em;line-height:1.2;margin-top:12px}.vo-bright .vo-bright-cred{font-size:15px;font-weight:600;color:var(--vo-teal-dark);border-left:3px solid #E07A5F;padding-left:12px;margin:0 0 26px}.vo-bright .vo-bright-cred a,.vo-bright .vo-bright-peri a{color:var(--vo-teal);font-weight:700}.vo-bright .vo-bright-real{font-weight:700;color:var(--vo-teal-dark);margin-top:-10px}.vo-bright .vo-bright-peri{font-size:15.5px;margin:16px 0 18px}#about-sarah{scroll-margin-top:90px}</style>
+
+<section class="vo-section vo-start" id="start-here" aria-labelledby="start-h">
+  <div class="vo-wrap">
+    <span class="vo-eyebrow">One quick question</span>
+    <h2 id="start-h">What do you need most right now?</h2>
+    <div class="vo-start-opts">
+      <button type="button" data-k="body" aria-pressed="false">To know what my body's doing</button>
+      <button type="button" data-k="calm" aria-pressed="false">Sleep, or a bit of calm</button>
+      <button type="button" data-k="people" aria-pressed="false">New friends and a laugh</button>
+      <button type="button" data-k="out" aria-pressed="false">To get out and do something</button>
+      <button type="button" data-k="treat" aria-pressed="false">Something nice, just for me</button>
+    </div>
+    <div class="vo-start-ans" id="start-ans" role="status" aria-live="polite" hidden></div>
+    <noscript><p><a href="/quiz">Symptom quiz</a> · <a href="/find-your-people-quiz">Find your people quiz</a></p></noscript>
+  </div>
+</section>
+<style>
+.vo-start{text-align:center;padding:52px 0 44px;scroll-margin-top:60px;background:var(--vo-ivory)}
+.vo-start h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1.15;margin:8px 0 22px;color:var(--vo-text)}
+.vo-start-opts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:860px;margin:0 auto}
+.vo-start-opts button{font:600 16px/1.35 'Nunito',sans-serif;color:var(--vo-text);background:#fff;border:1.5px solid var(--vo-border);border-radius:99px;padding:13px 22px;min-height:48px;cursor:pointer}
+.vo-start-opts button:hover{border-color:var(--vo-teal)}
+.vo-start-opts button[aria-pressed="true"]{background:var(--vo-teal);border-color:var(--vo-teal);color:#fff}
+.vo-start-ans{max-width:620px;margin:24px auto 0;background:var(--vo-teal-pale);border-radius:18px;padding:22px}
+.vo-start-ans p{margin:0 0 16px;font-size:17px;line-height:1.55}
+.vo-start-ans .vo-start-more{display:inline-block;margin-top:14px;padding:6px 0;font-weight:700;color:var(--vo-teal)}
+#topics,#what-to-do,#finds{scroll-margin-top:70px}
+@media(max-width:600px){.vo-start-opts{flex-direction:column}.vo-start-opts button{width:100%}}
+</style>
+<script>
+(function () {
+  var A = {
+    body: ['Start with the 2-minute symptom quiz. It gives you a plain-English summary to take to your GP.', '/quiz', 'Take the symptom quiz', '#topics', 'See all the health topics'],
+    calm: ['Start with the 3am wake-ups: why they happen, and what to do when you\'re lying there in the dark.', '/waking-at-3am-perimenopause', 'Help me sleep', '#topics', 'See anxiety, stress and wellbeing'],
+    people: ['Five quick questions, and we\'ll find you five fun ways to meet people near you.', '/find-your-people-quiz', 'Find my people', '#what-to-do', 'See ways to reconnect'],
+    out: ['Walks, sea dips, padel, pottery and good days out. Go with a group, or by yourself.', '/what-to-do', 'Show me what\'s on offer', '#what-to-do', 'Take a quick look below'],
+    treat: ['You\'re allowed. Here are the good things Sarah has found and would share with a friend.', '/finds', 'See the good finds', '#finds', 'Take a quick look below']
+  };
+  var box = document.getElementById('start-ans'), btns = document.querySelectorAll('.vo-start-opts button');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var a = A[b.dataset.k];
+      box.innerHTML = '<p>' + a[0] + '</p><a class="vo-btn vo-btn-teal" href="' + a[1] + '">' + a[2] + '</a><br><a class="vo-start-more" href="' + a[3] + '">' + a[4] + ' ↓</a>';
+      box.hidden = false;
+      var q = box.getBoundingClientRect(); if (q.bottom > window.innerHeight) box.scrollIntoView({ block: 'end', behavior: 'smooth' });
+      if (typeof gtag === 'function') gtag('event', 'home_start_choice');
+    });
+  });
+})();
+</script>
 
 <section class="vo-searchband" aria-label="Search VelaOra">
   <div class="vo-wrap">
@@ -39,6 +90,24 @@ head: index.head
   </div>
 </section>
 
+<section class="vo-section" id="topics">
+  <div class="vo-wrap">
+    <div class="vo-head">
+      <span class="vo-eyebrow">Know your body</span>
+      <h2>What's going on for you right now?</h2>
+      <p>Pick a topic for the plain-English overview, what helps, and every article on it.</p>
+    </div>
+    <div class="vo-topics">
+      <a class="vo-topic" href="/perimenopause"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy"><div class="vo-topic-body"><span class="vo-pill">Perimenopause</span><h3>It started earlier than I thought</h3><p>Symptoms, the science, and getting your GP to listen.</p></div></a>
+      <a class="vo-topic" href="/menopause"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy"><div class="vo-topic-body"><span class="vo-pill">Menopause</span><h3>Not an ending</h3><p>HRT, testosterone, bones, heart and skin.</p></div></a>
+      <a class="vo-topic" href="/fertility"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy"><div class="vo-topic-body"><span class="vo-pill">Fertility over 40</span><h3>Trying, later</h3><p>The questions to ask and what the evidence supports.</p></div></a>
+      <a class="vo-topic" href="/anxiety"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy"><div class="vo-topic-body"><span class="vo-pill">Anxiety, stress &amp; wellbeing</span><h3>Calmer, stronger, more you</h3><p>Anxiety explained, plus movement, breath and nutrition that help.</p></div></a>
+      <a class="vo-topic" href="/separation"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy"><div class="vo-topic-body"><span class="vo-pill">Separation &amp; starting again</span><h3>Finding your way through</h3><p>The NZ process, explained plainly, and where to get support.</p></div></a>
+      <a class="vo-topic" href="/articles"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy"><div class="vo-topic-body"><span class="vo-pill">All articles</span><h3>Browse all articles</h3><p>Sleep, brain fog, nutrition, supplements and more.</p></div></a>
+    </div>
+  </div>
+</section>
+
 <section class="vo-section vo-home-band" id="what-to-do">
   <div class="vo-wrap">
     <div class="vo-head">
@@ -46,7 +115,7 @@ head: index.head
       <h2>Find your people. Laugh again.</h2>
       <p>Fun ways to meet people, beautiful walks, good days out, and the women already doing them.</p>
     </div>
-    <div class="vo-suggest" style="margin:0 0 32px"><div><span class="vo-eyebrow">Free quiz · 1 minute</span><h3>Who are your people?</h3><p>Five quick questions, five fun ways to meet women near you. Or go straight to <a href="/what-to-do#groups-near-you">groups in your region</a>.</p></div><div class="vo-hero-actions"><a class="vo-btn vo-btn-teal" href="/find-your-people-quiz">Click here to find your people</a></div></div>
+    <div class="vo-suggest" style="margin:0 0 32px"><div><span class="vo-eyebrow">Free quiz · 1 minute</span><h3>Who are your people?</h3><p>Five quick questions, five fun ways to meet people near you. Or go straight to <a href="/what-to-do#groups-near-you">groups in your region</a>.</p></div><div class="vo-hero-actions"><a class="vo-btn vo-btn-teal" href="/find-your-people-quiz">Click here to find your people</a></div></div>
     <div class="vo-grid"><a class="vo-card" href="/destination-takapuna"><img src="https://images.unsplash.com/photo-1781430247793-2792dfd7d793?auto=format&fit=crop&w=600&q=80" alt="Island silhouette over calm water at sunset" loading="lazy" width="600" height="380"><div class="vo-card-body"><div class="vo-card-meta"><span>Days out</span></div><h3>A reset day in Takapuna</h3><p>Smoothie bowl, a heated class, lunch, then salt water and a 100,000-year-old fossil forest.</p><span class="vo-card-link">Plan your day →</span></div></a><a class="vo-card" href="/auckland-coast-to-coast-walk"><img src="https://images.unsplash.com/photo-1736483472008-1cccbbbb533f?auto=format&fit=crop&w=600&q=80" alt="Panoramic view of Auckland from a volcanic hill" loading="lazy" width="600" height="380"><div class="vo-card-body"><div class="vo-card-meta"><span>Walks</span></div><h3>Walk Auckland coast to coast</h3><p>16 km, two harbours, two volcano summits and coffee at every stage.</p><span class="vo-card-link">Walk it →</span></div></a><a class="vo-card" href="/tongariro-alpine-crossing-women"><img src="/tongariro-emerald-lake.jpg" alt="A walker beside the Emerald Lakes on the Tongariro Alpine Crossing" loading="lazy" width="600" height="380"><div class="vo-card-body"><div class="vo-card-meta"><span>The big one</span></div><h3>The Tongariro Alpine Crossing</h3><p>Why every NZ woman should walk it, and how to do it well.</p><span class="vo-card-link">Read the guide →</span></div></a></div>
     <p class="vo-home-more">Need a nudge? Read the story of <a href="/the-handles-north-shore-nz">The Handles</a>, the North Shore women showing us how it&#x27;s done.</p>
     <div class="vo-center"><a href="/what-to-do" class="vo-btn vo-btn-ghost">Explore Reconnect →</a></div>
@@ -67,23 +136,6 @@ head: index.head
 
 <style>.vo-home-more{text-align:center;color:var(--vo-light);margin:24px auto 8px;max-width:640px}.vo-home-more a{color:var(--vo-teal);font-weight:700}</style>
 
-<section class="vo-section" id="topics">
-  <div class="vo-wrap">
-    <div class="vo-head">
-      <span class="vo-eyebrow">Know your body</span>
-      <h2>What's going on for you right now?</h2>
-      <p>Pick a topic for the plain-English overview, what helps, and every article on it.</p>
-    </div>
-    <div class="vo-topics">
-      <a class="vo-topic" href="/perimenopause"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy"><div class="vo-topic-body"><span class="vo-pill">Perimenopause</span><h3>It started earlier than I thought</h3><p>Symptoms, the science, and getting your GP to listen.</p></div></a>
-      <a class="vo-topic" href="/menopause"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy"><div class="vo-topic-body"><span class="vo-pill">Menopause</span><h3>Not an ending</h3><p>HRT, testosterone, bones, heart and skin.</p></div></a>
-      <a class="vo-topic" href="/fertility"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy"><div class="vo-topic-body"><span class="vo-pill">Fertility over 40</span><h3>Trying, later</h3><p>The questions to ask and what the evidence supports.</p></div></a>
-      <a class="vo-topic" href="/anxiety"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy"><div class="vo-topic-body"><span class="vo-pill">Anxiety, stress &amp; wellbeing</span><h3>Calmer, stronger, more you</h3><p>Anxiety explained, plus movement, breath and nutrition that help.</p></div></a>
-      <a class="vo-topic" href="/separation"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy"><div class="vo-topic-body"><span class="vo-pill">Separation &amp; starting again</span><h3>Finding your way through</h3><p>The NZ process, explained plainly, and where to get support.</p></div></a>
-      <a class="vo-topic" href="/articles"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&q=75" alt="" loading="lazy"><div class="vo-topic-body"><span class="vo-pill">All articles</span><h3>Browse all articles</h3><p>Sleep, brain fog, nutrition, supplements and more.</p></div></a>
-    </div>
-  </div>
-</section>
 
 <section class="vo-section" style="background:var(--vo-cream)">
   <div class="vo-wrap">
@@ -123,6 +175,7 @@ head: index.head
       <span class="vo-eyebrow">About VelaOra</span>
       <blockquote>"Midlife isn't something to get through. It's something to make the most of."</blockquote>
       <p style="color:var(--vo-light);font-size:16.5px;max-width:620px">I'm Sarah, a scientist with more than 25 years in women's health. VelaOra began with the questions no one was answering about our bodies after 40, and it's grown into something bigger: health, wellbeing, relationships, adventures and good finds, for women who want to make the most of this chapter.</p>
+        <p>For me, it starts with being kinder to yourself. The rest gets easier from there.</p>
       <p style="color:var(--vo-light);font-size:15px;max-width:620px">Sarah is a pen name. I work in health, and writing anonymously keeps my professional and private life separate. It also means I can say exactly what I think, with no employer, brand or sponsor behind the words.</p>
       <div class="vo-hero-actions" style="margin-top:20px">
         <a href="/about" class="vo-btn vo-btn-ghost">Read my story</a>
