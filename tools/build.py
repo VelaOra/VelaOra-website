@@ -200,7 +200,7 @@ def search_index():
                           ('separation', 'Separation & starting again in NZ', 'Child support, money, children, property, divorce and where to get help'),
                           ('gp-guide', 'Free GP appointment guide', 'What to say so you get heard'),
                           ('quiz', 'Perimenopause symptom quiz', 'Two minutes, free'),
-                          ('find-your-people-quiz', 'Find your people quiz', 'Five questions, three ways to meet people'),
+                          ('find-your-people-quiz', 'Find your people quiz', 'Five questions, five ways to meet people'),
                           ('finds', 'VelaOra Finds', 'Good things worth knowing: wellness, deals, books, experiences'),
                           ('what-to-do', 'What To Do', 'Walks, escapes, classes and things to try in NZ')]:
         items.append({'t': name, 'u': '/' + slug, 'd': d, 'k': 'Page'})
