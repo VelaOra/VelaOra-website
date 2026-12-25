@@ -1,12 +1,12 @@
-title: What's Your Way Back to People? Free 1-Minute Quiz | VelaOra
-description: Lost touch with friends after separation, menopause or a move? Answer five quick questions and get three ways to meet people, anywhere in New Zealand. Free.
+title: Find Your People: Free 1-Minute Quiz for Women in NZ | VelaOra
+description: Laugh again and build your future with new friends. Answer five quick questions and get three ways to meet people, anywhere in New Zealand. Free.
 ---
 <section class="vo-hero" style="padding-bottom:60px">
   <div class="vo-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1600&q=75')"></div>
   <div class="vo-wrap">
     <span class="vo-eyebrow">Free quiz · 1 minute</span>
-    <h1>What's your way back <em>to people?</em></h1>
-    <p>Separation, menopause or a move can shrink your world. Answer five quick questions and we'll suggest three ways to meet people, wherever you live in New Zealand.</p>
+    <h1>Find your people. <em>Laugh again.</em></h1>
+    <p>Build your future with new friends in it. Answer five quick questions and we'll find you three fun ways to meet them, wherever you are in New Zealand.</p>
   </div>
 </section>
 
@@ -137,7 +137,7 @@ description: Lost touch with friends after separation, menopause or a move? Answ
     document.getElementById('again').onclick = function () { a = {}; document.querySelectorAll('.vo-opt.sel').forEach(function (o) { o.classList.remove('sel'); }); go(0); };
     document.getElementById('share').onclick = function () {
       var b = this, url = 'https://velaora.co.nz/find-your-people-quiz'; track('people_quiz_share');
-      if (navigator.share) { navigator.share({ title: 'What\'s your way back to people?', text: 'I got "' + t[0].replace('You\'re', 'I\'m') + '". What are you?', url: url }).catch(function () {}); return; }
+      if (navigator.share) { navigator.share({ title: 'Find your people. Laugh again.', text: 'I got "' + t[0].replace('You\'re', 'I\'m') + '". What are you?', url: url }).catch(function () {}); return; }
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { b.textContent = 'Link copied'; }, function () { b.textContent = url; }); else b.textContent = url;
     };
     el.querySelectorAll('[data-act]').forEach(function (l) { l.onclick = function () { track('people_quiz_click', { activity: l.dataset.act }); }; });
