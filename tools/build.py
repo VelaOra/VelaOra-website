@@ -50,7 +50,7 @@ def article_block(spec):
         items = ARTICLES
     elif parts[0] == 'latest':
         n = int(parts[1])
-        pool = [a for a in ARTICLES if not (len(parts) > 2 and parts[2] == 'health' and a['tag'].startswith('What To Do'))]
+        pool = [a for a in ARTICLES if not (len(parts) > 2 and parts[2] == 'health' and a['tag'].startswith('Reconnect'))]
         items = [a for a in pool if a['date'] > TODAY] + [a for a in pool if a['date'] <= TODAY][:n]
         return f'<div class="vo-grid" data-limit="{n}">' + ''.join(card(a) for a in items) + '</div>'
     elif parts[0] == 'topic':
@@ -202,7 +202,7 @@ def search_index():
                           ('quiz', 'Perimenopause symptom quiz', 'Two minutes, free'),
                           ('find-your-people-quiz', 'Find your people quiz', 'Five questions, five ways to meet people'),
                           ('finds', 'VelaOra Finds', 'Good things worth knowing: wellness, deals, books, experiences'),
-                          ('what-to-do', 'What To Do', 'Walks, escapes, classes and things to try in NZ')]:
+                          ('what-to-do', 'Reconnect', 'Ways to meet people, walks, classes and days out in NZ')]:
         items.append({'t': name, 'u': '/' + slug, 'd': d, 'k': 'Page'})
     q = (TOOLS / 'pages' / 'questions.html')
     if q.exists():
