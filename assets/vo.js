@@ -135,7 +135,7 @@
   /* One gentle popup: never mid-read. Shows on exit intent (desktop) or when you reach the end of a page (mobile).
      Not on quiz, guide or separation pages. At most once every 14 days, never after signing up. */
   var pop = document.getElementById('vo-pop');
-  var skip = /^\/(quiz|gp-guide|separation|privacy|terms|restora)/.test(here);
+  var skip = /^\/(quiz|find-your-people|gp-guide|separation|privacy|terms|restora)/.test(here);
   var last = parseInt(store('vo_pop_seen') || '0', 10);
   var recently = Date.now() - last < 14 * 864e5;
   if (pop && !skip && !recently && !store('vo_subscribed') && !store('velaora_gp_unlocked')) {

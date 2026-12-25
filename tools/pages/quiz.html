@@ -146,7 +146,7 @@ description: Answer a few quick questions about your cycle and symptoms to see w
       '<div class="vo-redflag"><strong>See your GP promptly</strong> if you have any bleeding after your periods have stopped for 12 months, very heavy bleeding, or bleeding between periods or after sex.</div>';
     document.getElementById('quiz-result').innerHTML = html;
     bar.style.width = '100%';
-    if (typeof gtag === 'function') gtag('event', 'quiz_complete', { symptoms: n, age: age, cycle: cyc });
+    if (typeof gtag === 'function') gtag('event', 'quiz_complete');
     return title;
   }
 
