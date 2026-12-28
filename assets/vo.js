@@ -89,6 +89,58 @@
     if (ev) track(ev.getAttribute('data-vo-event'), { location: ev.getAttribute('data-vo-where') || here });
   });
 
+  /* Newsletter sign-up, on VelaOra itself.
+     Every .vo-substack box (footer, popup, articles, quizzes) becomes our own form, so readers never leave
+     the site or see Substack's pledge/payment and app screens. The email goes to Substack's free list through
+     a hidden frame, and a backup copy goes to Formspree so no sign-up is ever lost. No JavaScript = old embed stays. */
+  var SUBSTACK_FREE = 'https://velaora.substack.com/api/v1/free?nojs=true', subN = 0;
+  function buildSignup(box) {
+    if (box.getAttribute('data-vo-built')) return;
+    box.setAttribute('data-vo-built', '1');
+    var n = ++subN, frame = 'vo-sub-frame-' + n, dark = !!box.closest('.vo-footer-band');
+    box.innerHTML =
+      '<form class="vo-form vo-signup" method="post" action="' + SUBSTACK_FREE + '" target="' + frame + '" novalidate>' +
+        '<input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>' +
+        '<input type="hidden" name="first_url" value="' + location.href.replace(/"/g, '') + '">' +
+        '<input type="hidden" name="first_referrer" value="' + (document.referrer || '').replace(/"/g, '') + '">' +
+        '<button type="submit" class="vo-btn vo-btn-gold">Join free</button>' +
+      '</form>' +
+      '<p class="vo-msg" role="status" aria-live="polite"></p>' +
+      '<p class="vo-fine vo-signup-note">Free, always. No payment, no app. One honest email at a time from Sarah, and you can unsubscribe any time.</p>' +
+      '<iframe name="' + frame + '" title="Sign-up" aria-hidden="true" tabindex="-1" style="display:none"></iframe>';
+    if (dark) box.classList.add('vo-signup-dark');
+    var form = box.querySelector('form'), input = form.querySelector('input[type=email]'),
+        msg = box.querySelector('.vo-msg'), note = box.querySelector('.vo-signup-note');
+    form.addEventListener('submit', function (e) {
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        e.preventDefault(); msg.className = 'vo-msg err'; msg.textContent = 'Please check your email address.'; input.focus(); return;
+      }
+      // Let the form post into the hidden frame (the Substack subscription), then keep a backup copy.
+      var d = new FormData();
+      d.append('email', email); d.append('_subject', 'New VelaOra newsletter sign-up');
+      d.append('source', 'newsletter'); d.append('page', location.pathname);
+      fetch(FORMSPREE, { method: 'POST', body: d, headers: { Accept: 'application/json' } }).catch(function () {});
+      store('vo_subscribed', '1');
+      track('newsletter_signup', { location: here }); track('generate_lead', { source: 'newsletter' });
+      setTimeout(function () {
+        form.style.display = 'none'; note.style.display = 'none';
+        msg.className = 'vo-msg ok';
+        msg.innerHTML = 'You\'re in. Welcome! Your first email from Sarah is on its way. ' +
+          'If you can\'t see it, check Promotions or spam. While you wait, <a href="/perimenopause-symptoms-checklist-nz">grab the free symptoms checklist</a>.';
+        box.dispatchEvent(new CustomEvent('vo:subscribed', { bubbles: true }));
+      }, 400);
+    });
+  }
+  document.querySelectorAll('.vo-substack').forEach(buildSignup);
+  if (window.MutationObserver) new MutationObserver(function (list) {
+    list.forEach(function (m) { m.addedNodes.forEach(function (el) {
+      if (el.nodeType !== 1) return;
+      if (el.classList.contains('vo-substack')) buildSignup(el);
+      el.querySelectorAll && el.querySelectorAll('.vo-substack').forEach(buildSignup);
+    }); });
+  }).observe(document.body, { childList: true, subtree: true });
+
   /* Scheduled articles: cards stay hidden until their release date (NZ time) */
   var todayNZ = (function () {
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland' }).format(new Date()); }

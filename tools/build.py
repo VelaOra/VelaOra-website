@@ -169,6 +169,8 @@ def schema(m, url, body):
         slug = url.rstrip('/').split('/')[-1]
         meta = next((a for a in ARTICLES if a['slug'] == slug), {})
         kw = [meta.get('tag', '')] + [t.capitalize() for t in meta.get('topics', [])] + ['New Zealand', "Women's health"]
+        if m.get('keywords'):
+            kw = [k.strip() for k in m['keywords'].split(',')]
         kw = [k for i, k in enumerate(kw) if k and k not in kw[:i]]
         tags = '<meta property="article:published_time" content="' + m['date'] + '">\n'
         tags += '<meta property="article:section" content="' + esc(meta.get('tag', "Women's health")) + '">\n'

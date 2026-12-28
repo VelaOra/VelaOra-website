@@ -516,3 +516,19 @@ main:has(.vo-own-list) ~ .vo-footer .vo-footer-band{display:none}
 .vo-sep-ticks li{position:relative;padding-left:30px;margin-bottom:8px}.vo-sep-ticks strong{color:var(--fr-ink)}
 .vo-sep-ticks li::before{content:'\2713';position:absolute;left:0;font-weight:800;color:var(--fr-teal-ink)}
 .vo-sep .vo-form input:focus{outline-color:var(--fr-teal)}
+
+/* ---------- NEWSLETTER SIGN-UP (built by vo.js inside .vo-substack) ---------- */
+.vo-substack[data-vo-built]{max-width:480px}
+.vo-substack.vo-center .vo-form,.vo-pop-box .vo-substack .vo-form{justify-content:center;margin-left:auto;margin-right:auto}
+.vo-pop-box .vo-substack{margin:0 auto}
+.vo-substack .vo-msg a{color:inherit;text-decoration:underline}
+.vo-signup-dark .vo-form input{border-color:transparent}
+.vo-signup-dark .vo-msg.ok,.vo-signup-dark .vo-msg.err{color:#fff}
+.vo-signup-dark .vo-fine{color:rgba(255,255,255,.7)}
+/* Start-here (Instagram bio) page */
+.vo-start .vo-pick{display:block;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.vo-start .vo-pick:hover{transform:translateY(-2px);box-shadow:var(--vo-shadow)}
+.vo-start .vo-pick strong{color:var(--vo-teal)}
+.vo-start-join{max-width:640px;margin:40px auto 0;text-align:center}
+.vo-start-join .vo-substack{margin:0 auto}
+.vo-start-join .vo-form{justify-content:center;margin:0 auto}
