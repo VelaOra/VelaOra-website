@@ -598,7 +598,7 @@ window.addEventListener('scroll',function(){
   var btn=document.getElementById('back-to-top');
   if(btn) btn.style.display=window.scrollY>600?'flex':'none';
 });
-document.querySelector('.subscribe-form').addEventListener('submit',function(e){
+var sf=document.querySelector('.subscribe-form');if(sf)sf.addEventListener('submit',function(e){
   e.preventDefault();
   var form=this,btn=form.querySelector('button[type="submit"]');
   btn.textContent='Sending…';btn.disabled=true;

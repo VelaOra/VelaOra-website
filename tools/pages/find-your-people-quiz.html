@@ -1,16 +1,17 @@
 title: Find Your People: Free 1-Minute Quiz for Women in NZ | VelaOra
 description: Laugh again and build your future with new friends. Answer five quick questions and get five ways to meet people, anywhere in New Zealand. Free.
+image: https://velaora.co.nz/images/og-find-your-people.png
 ---
-<section class="vo-hero" style="padding-bottom:60px">
+<section class="vo-hero fp-hero">
   <div class="vo-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1600&q=75')"></div>
   <div class="vo-wrap">
     <span class="vo-eyebrow">Free quiz · 1 minute</span>
     <h1>Find your people. <em>Laugh again.</em></h1>
-    <p>Build your future with new friends in it. Answer five quick questions and we'll find you five fun ways to meet them, wherever you are in New Zealand.</p>
+    <p>Five quick questions. Five fun ways to meet new friends, wherever you are in New Zealand.</p>
   </div>
 </section>
 
-<section class="vo-section" style="background:var(--vo-cream);padding-top:56px">
+<section class="vo-section fp-sec">
   <div class="vo-wrap">
     <div class="vo-quiz" id="quiz">
       <div class="vo-progress" aria-hidden="true"><i id="qbar"></i></div>
@@ -86,6 +87,8 @@ description: Laugh again and build your future with new friends. Answer five qui
 </section>
 
 <style>
+.fp-hero{padding-bottom:60px}.fp-sec{background:var(--vo-cream);padding-top:56px}
+@media(max-width:760px){.fp-hero{padding:92px 0 20px}.fp-hero p{margin-bottom:0;line-height:1.45}.fp-hero h1{font-size:33px;margin-bottom:8px}.fp-hero .vo-eyebrow{margin-bottom:6px}.fp-sec{padding-top:18px}.fp-sec .vo-quiz{padding-top:18px}}
 .fp-pick{border:1px solid var(--vo-border);border-radius:16px;padding:20px;margin:0 0 14px;background:#fff}
 .fp-pick h3{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:600;line-height:1.2;margin:0 0 6px;color:var(--vo-text)}
 .fp-pick p{margin:0 0 8px;font-size:15.5px;line-height:1.6}
@@ -143,10 +146,10 @@ description: Laugh again and build your future with new friends. Answer five qui
       (x.u ? '<a href="' + x.u + '" target="_blank" rel="noopener" data-act="' + x.id + '">' + x.l + ' →</a>' : '') + (x.v ? '<br><a href="' + x.v[0] + '" target="_blank" rel="noopener">' + x.v[1] + ' →</a>' : '') + '</div>';
   }
   function result() {
-    var t = TYPES[a.goal], el = document.getElementById('quiz-result');
+    var t = TYPES[a.goal], picks = top5().map(card), el = document.getElementById('quiz-result');
     el.innerHTML = '<span class="vo-eyebrow">Your result</span><div class="vo-result-band"><h2 tabindex="-1" style="color:var(--vo-teal-dark)">' + t[0] + '</h2><p style="margin:0">' + t[1] + '</p></div>' +
-      '<p class="fp-lead">Here are five to start with. <a href="#full-list">Get the full list of 18 ↓</a></p>' + top5().map(card).join('') +
-      '<div class="fp-join" id="full-list"><h3>Want the full list of 18?</h3><p>Join Sarah\'s free newsletter. Your welcome email has the link to every idea in the guide, with a first step for each.</p><div class="vo-substack vo-center" style="margin-top:0"><iframe src="https://velaora.substack.com/embed" title="Subscribe to VelaOra, free" loading="lazy" scrolling="no"></iframe></div><p class="vo-fine" style="margin:8px 0 0">Free, and you can unsubscribe any time.</p></div>' +
+      '<p class="fp-lead">Here are five to start with. <a href="#full-list">Get the full list of 18 ↓</a></p>' + picks.slice(0, 2).join('') +
+      '<div class="fp-join" id="full-list"><h3>Want the full list of 18?</h3><p>Join Sarah\'s free newsletter. Your welcome email has the link to every idea in the guide, with a first step for each.</p><div class="vo-substack vo-center" style="margin-top:0"><iframe src="https://velaora.substack.com/embed" title="Subscribe to VelaOra, free" loading="lazy" scrolling="no"></iframe></div><p class="vo-fine" style="margin:8px 0 0">Free, and you can unsubscribe any time.</p></div>' + picks.slice(2).join('') +
       '<div class="fp-act">' + '<button type="button" class="vo-btn vo-btn-ghost" id="share">Send the quiz to a friend</button><button type="button" class="vo-back" id="again">Start again</button></div>' +
       '<p>Rather join a group that\'s already going? <a href="/what-to-do#groups-near-you">See groups by region</a>.</p>' +
       '<p>Need a nudge? <a href="/the-handles-north-shore-nz">Meet The Handles</a>, the North Shore women who stopped watching from the sidelines.</p>' +

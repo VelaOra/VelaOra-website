@@ -412,7 +412,7 @@ footer{background:var(--text-dark);color:rgba(255,255,255,0.6);padding:48px 0 28
 <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
 <script>
 window.addEventListener('scroll',function(){document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>20);var btn=document.getElementById('back-to-top');if(btn)btn.style.display=window.scrollY>600?'flex':'none';});
-document.querySelector('.subscribe-form').addEventListener('submit',function(e){e.preventDefault();var form=this,btn=form.querySelector('button[type="submit"]');btn.textContent='Sending…';btn.disabled=true;fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}}).then(function(r){if(r.ok){form.innerHTML='<p style="color:rgba(255,255,255,0.9);font-size:16px;padding:16px 0;">You\'re in. Welcome to VelaOra. ✦</p>';}else{btn.textContent='Try again';btn.disabled=false;}}).catch(function(){btn.textContent='Try again';btn.disabled=false;});});
+var sf=document.querySelector('.subscribe-form');if(sf)sf.addEventListener('submit',function(e){e.preventDefault();var form=this,btn=form.querySelector('button[type="submit"]');btn.textContent='Sending…';btn.disabled=true;fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}}).then(function(r){if(r.ok){form.innerHTML='<p style="color:rgba(255,255,255,0.9);font-size:16px;padding:16px 0;">You\'re in. Welcome to VelaOra. ✦</p>';}else{btn.textContent='Try again';btn.disabled=false;}}).catch(function(){btn.textContent='Try again';btn.disabled=false;});});
 </script>
 </body>
 </html>
